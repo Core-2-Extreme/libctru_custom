@@ -41,7 +41,13 @@ Result httpcInit(u32 sharedmem_size)
 
 		if (__httpc_sharedmem_size)
 		{
+//Start of 3ds branch modification.
+#if 0
+			__httpc_sharedmem_addr = memalign(0x1000, __httpc_sharedmem_size);
+#endif
+			//We need heap memory here, but our memalign() may return linear memory so explicitly use _heap variant.
 			__httpc_sharedmem_addr = memalign_heap(0x1000, __httpc_sharedmem_size);
+//End of 3ds branch modification.
 			if(__httpc_sharedmem_addr==NULL)ret = -1;
 
 			if (R_SUCCEEDED(ret))

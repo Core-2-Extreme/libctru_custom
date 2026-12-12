@@ -142,7 +142,8 @@ void osSetSpeedupEnable(bool enable)
 	__ctru_speedup_config();
 }
 
-int32_t htonl(uint32_t hostlong)
+//Start of 3ds branch modification.
+uint32_t htonl(uint32_t hostlong)
 {
 	return __builtin_bswap32(hostlong);
 }
@@ -161,3 +162,4 @@ uint16_t ntohs(uint16_t netshort)
 {
 	return __builtin_bswap16(netshort);
 }
+//End of 3ds branch modification.

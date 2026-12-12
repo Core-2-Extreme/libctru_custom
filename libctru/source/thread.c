@@ -80,11 +80,13 @@ Handle threadGetHandle(Thread thread)
 	return thread->handle;
 }
 
+//Start of 3ds branch modification.
 void* threadGetEntryPoint(Thread thread)
 {
 	if (!thread || thread->finished) return NULL;
 	return (void*)thread->ep;
 }
+//End of 3ds branch modification.
 
 int threadGetExitCode(Thread thread)
 {
@@ -122,8 +124,7 @@ Thread threadGetCurrent(void)
 {
 	ThreadVars* tv = getThreadVars();
 	if (tv->magic != THREADVARS_MAGIC)
-		return NULL;
-
+		__panic();
 	return tv->thread_ptr;
 }
 

@@ -36,7 +36,13 @@ static addrMapNode* getNode(void* addr)
 
 static addrMapNode* newNode(const MemChunk& chunk)
 {
+//Start of 3ds branch modification.
+#if 0
+	auto p = (addrMapNode*)malloc(sizeof(addrMapNode));
+#endif
+	//We need heap memory here, but our malloc() may return linear memory so explicitly use _heap variant.
 	auto p = (addrMapNode*)malloc_heap(sizeof(addrMapNode));
+//End of 3ds branch modification.
 	if (!p) return nullptr;
 	p->chunk = chunk;
 	return p;

@@ -37,17 +37,31 @@ INCLUDES	:=	include
 #---------------------------------------------------------------------------------
 ARCH	:=	-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 
+#Start of 3ds branch modification.
+ifeq (0,1)
+CFLAGS	:=	-g -Wall -Werror -mword-relocations \
+			-ffunction-sections \
+			-fdata-sections \
+			$(ARCH) \
+			$(BUILD_CFLAGS)
+endif
 CFLAGS	:=	-Wall -Werror -mword-relocations \
 			-ffunction-sections \
 			-fdata-sections \
 			$(ARCH) \
 			$(BUILD_CFLAGS)
+#End of 3ds branch modification.
 
 CFLAGS	+=	$(INCLUDE) -D__3DS__
 
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 
+#Start of 3ds branch modification.
+ifeq (0,1)
+ASFLAGS	:=	-g $(ARCH) $(INCLUDE)
+endif
 ASFLAGS	:=	$(ARCH) $(INCLUDE)
+#End of 3ds branch modification.
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
@@ -95,14 +109,30 @@ export INCLUDE	:=	$(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) \
 			$(foreach dir,$(LIBDIRS),-I$(dir)/include) \
 			-I.
 
-.PHONY: clean all lib/libctru.a #lib/libctrud.a
+#Start of 3ds branch modification.
+ifeq (0,1)
+.PHONY: clean all lib/libctru.a lib/libctrud.a
+endif
+.PHONY: clean all lib/libctru.a
+#End of 3ds branch modification.
 
 #---------------------------------------------------------------------------------
-all: lib/libctru.a #lib/libctrud.a
+#Start of 3ds branch modification.
+ifeq (0,1)
+all: lib/libctru.a lib/libctrud.a
+endif
+all: lib/libctru.a
+#End of 3ds branch modification.
 
 install: all
+#Start of 3ds branch modification.
+ifeq (0,1)
+	mkdir -p $(DESTDIR)$(DEVKITPRO)/libctru
+	@cp -rv include lib default_icon.png $(DESTDIR)$(DEVKITPRO)/libctru/
+endif
 	mkdir -p $(DESTDIR)$(DEVKITPRO)/extra_lib
 	@cp -rv include lib default_icon.png $(DESTDIR)$(DEVKITPRO)/extra_lib/
+#End of 3ds branch modification.
 lib:
 	@[ -d $@ ] || mkdir -p $@
 
@@ -119,12 +149,16 @@ lib/libctru.a : lib release $(SOURCES) $(INCLUDES)
 	--no-print-directory -C release \
 	-f $(CURDIR)/Makefile
 
-# lib/libctrud.a : lib debug $(SOURCES) $(INCLUDES)
-# 	@$(MAKE) BUILD=debug OUTPUT=$(CURDIR)/$@ \
-# 	BUILD_CFLAGS="-DDEBUG=1 -Og" \
-# 	DEPSDIR=$(CURDIR)/debug \
-# 	--no-print-directory -C debug \
-# 	-f $(CURDIR)/Makefile
+#Start of 3ds branch modification.
+ifeq (0,1)
+lib/libctrud.a : lib debug $(SOURCES) $(INCLUDES)
+	@$(MAKE) BUILD=debug OUTPUT=$(CURDIR)/$@ \
+	BUILD_CFLAGS="-DDEBUG=1 -Og" \
+	DEPSDIR=$(CURDIR)/debug \
+	--no-print-directory -C debug \
+	-f $(CURDIR)/Makefile
+endif
+#End of 3ds branch modification.
 
 #---------------------------------------------------------------------------------
 clean:

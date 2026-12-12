@@ -179,6 +179,7 @@ Result PS_GenerateRandomBytes(void* out, size_t len)
 	return (Result)cmdbuf[1];
 }
 
+//Start of 3ds branch modification.
 //For Mbed TLS.
 __attribute__((weak)) int (*custom_mbedtls_platform_get_entropy)(uint32_t flags, size_t *estimate_bits, unsigned char *output, size_t output_size) = NULL;
 
@@ -212,3 +213,4 @@ int mbedtls_platform_get_entropy(uint32_t flags, size_t *estimate_bits, unsigned
 		}
 	}
 }
+//End of 3ds branch modification.

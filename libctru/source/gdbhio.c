@@ -189,7 +189,13 @@ static int _gdbHioExportFileMode(mode_t mode)
 	if (mode & S_IWOTH) gdbMode |= GDBHIO_S_IWOTH;
 	if (mode & S_IXOTH) gdbMode |= GDBHIO_S_IXOTH;
 
+//Start of 3ds branch modification.
+#if 0
+	return mode;
+#endif
+	//Bug fix.
 	return gdbMode;
+//End of 3ds branch modification.
 }
 
 

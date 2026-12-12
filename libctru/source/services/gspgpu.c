@@ -31,8 +31,13 @@ static ThreadFunc gspEventCb[GSPGPU_EVENT_MAX];
 static void* gspEventCbData[GSPGPU_EVENT_MAX];
 static bool gspEventCbOneShot[GSPGPU_EVENT_MAX];
 
-//Removed "static" for debug.
+//Start of 3ds branch modification.
+#if 0
+static void gspEventThreadMain(void *arg);
+#endif
+//Removed "static" for debug purpose.
 void gspEventThreadMain(void *arg);
+//End of 3ds branch modification.
 
 static inline void gspWriteGxReg(u32 offset, u32 data)
 {

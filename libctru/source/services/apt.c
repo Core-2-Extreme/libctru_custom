@@ -81,8 +81,13 @@ typedef enum
 	TR_APPJUMP    = 0x12,
 } APT_Transition;
 
-//Removed "static" for debug.
+//Start of 3ds branch modification.
+#if 0
+static void aptEventHandler(void *arg);
+#endif
+//Removed "static" for debug purpose.
 void aptEventHandler(void *arg);
+//End of 3ds branch modification.
 static APT_Command aptWaitForWakeUp(APT_Transition transition);
 
 // The following function can be overridden in order to log APT signals and notifications for debugging purposes

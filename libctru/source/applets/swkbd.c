@@ -194,7 +194,13 @@ SwkbdButton swkbdInputText(SwkbdState* swkbd, char* buf, size_t bufsize)
 	swkbd->shared_memory_size = sharedMemSize;
 
 	// Allocate sharedmem
+//Start of 3ds branch modification.
+#if 0
+	swkbdSharedMem = (char*)memalign(0x1000, sharedMemSize);
+#endif
+	//We need heap memory here, but our memalign() may return linear memory so explicitly use _heap variant.
 	swkbdSharedMem = (char*)memalign_heap(0x1000, sharedMemSize);
+//End of 3ds branch modification.
 	if (!swkbdSharedMem)
 	{
 		swkbd->result = SWKBD_OUTOFMEM;

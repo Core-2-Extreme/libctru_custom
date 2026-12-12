@@ -424,9 +424,14 @@ _receiveState:
 	}
 }
 
-//Removed "static" for debug.
+//Start of 3ds branch modification.
+#if 0
+static void ndspThreadMain(void* arg)
+#endif
+//Removed "static" for debug purpose.
 void ndspThreadMain(void* arg);
 void ndspThreadMain(void* arg)
+//End of 3ds branch modification.
 {
 	ndspThreadRun = true;
 	while (ndspThreadRun)

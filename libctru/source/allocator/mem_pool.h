@@ -25,7 +25,13 @@ struct MemBlock
 
 	static MemBlock* Create(u8* base, u32 size)
 	{
+//Start of 3ds branch modification.
+#if 0
+		auto b = (MemBlock*)malloc(sizeof(MemBlock));
+#endif
+		//We need heap memory here, but our malloc() may return linear memory so explicitly use _heap variant.
 		auto b = (MemBlock*)malloc_heap(sizeof(MemBlock));
+//End of 3ds branch modification.
 		if (!b) return nullptr;
 		b->prev = nullptr;
 		b->next = nullptr;

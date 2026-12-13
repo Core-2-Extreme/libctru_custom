@@ -143,6 +143,9 @@ void osSetSpeedupEnable(bool enable)
 }
 
 //Start of 3ds branch modification.
+#include <errno.h>
+#include <malloc.h>
+
 uint32_t htonl(uint32_t hostlong)
 {
 	return __builtin_bswap32(hostlong);
@@ -161,5 +164,14 @@ uint32_t ntohl(uint32_t netlong)
 uint16_t ntohs(uint16_t netshort)
 {
 	return __builtin_bswap16(netshort);
+}
+
+int posix_memalign(void** memptr, size_t alignment, size_t size)
+{
+	*memptr = memalign(alignment, size);
+	if(!*memptr)
+		return ENOMEM;
+	else
+		return 0;
 }
 //End of 3ds branch modification.

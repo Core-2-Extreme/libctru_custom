@@ -189,13 +189,7 @@ static int _gdbHioExportFileMode(mode_t mode)
 	if (mode & S_IWOTH) gdbMode |= GDBHIO_S_IWOTH;
 	if (mode & S_IXOTH) gdbMode |= GDBHIO_S_IXOTH;
 
-//Start of 3ds branch modification.
-#if 0
-	return mode;
-#endif
-	//Bug fix.
 	return gdbMode;
-//End of 3ds branch modification.
 }
 
 
@@ -255,7 +249,7 @@ static void _gdbHioImportStructStat(struct stat *out, const struct gdbhio_stat *
 	out->st_ctime = _gdbHioImportScalar32(in->gst_ctime);
 }
 
-struct gdbhio_timeval {
+struct CTR_PACKED CTR_ALIGN(4) gdbhio_timeval {
 	gdbhio_time_t tv_sec;  /* second */
 	u64   tv_usec; /* microsecond */
 };

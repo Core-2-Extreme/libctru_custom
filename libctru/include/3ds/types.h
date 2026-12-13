@@ -82,6 +82,4 @@ typedef struct {
 //Can't be NULL, application must implement them.
 extern void* (*memalign_heap)(size_t align, size_t size);
 extern void* (*malloc_heap)(size_t size);
-//Can be NULL.
-extern int (*custom_mbedtls_platform_get_entropy)(uint32_t flags, size_t *estimate_bits, unsigned char *output, size_t output_size);
 //End of 3ds branch modification.
